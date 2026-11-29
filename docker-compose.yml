@@ -1,0 +1,9 @@
+services:
+  sensorguard:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SENSORGUARD_API_KEY: ${SENSORGUARD_API_KEY:?set SENSORGUARD_API_KEY}
+      SENSORGUARD_DETECTOR: ewma
+    restart: unless-stopped
